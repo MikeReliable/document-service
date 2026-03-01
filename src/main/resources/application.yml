@@ -1,0 +1,38 @@
+spring:
+
+  datasource:
+    url: jdbc:postgresql://localhost:5436/documentdb
+    username: user
+    password: pass
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: true
+
+logging:
+  level:
+    org.hibernate.SQL: debug
+    org.hibernate.type.descriptor.sql: trace
+    com.mike.document: debug
+
+
+app:
+  batch:
+    size: 1000                 # batch size for workers
+
+  scheduler:
+    submit:
+      delay: 30s               # milliseconds between submit runs
+    approve:
+      delay: 30s               # milliseconds between approve runs
+
+  processing:
+    chunk-size: 200            # chunk size
+    parallelism: 20            # number of parallel threads
+    timeout-seconds: 30        # maximum request processing time (sec)

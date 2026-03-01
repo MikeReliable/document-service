@@ -1,0 +1,17 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: 003-init-composite-index
+      author: mike
+      changes:
+        - createIndex:
+            tableName: documents
+            indexName: idx_documents_author_status_created_desc
+            columns:
+              - column:
+                  name: author
+              - column:
+                  name: status
+              - column:
+                  name: created_date
+                  descending: true

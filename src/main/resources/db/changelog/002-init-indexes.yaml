@@ -1,0 +1,43 @@
+databaseChangeLog:
+
+  - changeSet:
+      id: 002-init-indexes
+      author: mike
+      changes:
+
+        - createIndex:
+            tableName: documents
+            indexName: idx_documents_status
+            columns:
+              - column:
+                  name: status
+        - createIndex:
+            tableName: documents
+            indexName: idx_documents_author
+            columns:
+              - column:
+                  name: author
+        - createIndex:
+            tableName: documents
+            indexName: idx_documents_created_date
+            columns:
+              - column:
+                  name: created_date
+        - createIndex:
+            tableName: documents
+            indexName: idx_documents_updated_date
+            columns:
+              - column:
+                  name: updated_date
+        - createIndex:
+            tableName: document_histories
+            indexName: idx_histories_document_id
+            columns:
+              - column:
+                  name: document_id
+        - createIndex:
+            tableName: approval_registries
+            indexName: idx_registry_document_id
+            columns:
+              - column:
+                  name: document_id
